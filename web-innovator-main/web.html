@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Elegant Service Company</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet" />
+<style>
+  /* Reset */
+  * {
+    margin: 0; padding: 0; box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+  }
+
+  body {
+    background: #f9fafc;
+    color: #222;
+    line-height: 1.6;
+    scroll-behavior: smooth;
+    direction: ltr;
+  }
+
+  /* Sticky Navbar */
+  nav {
+    background: #112d4e;
+    color: white;
+    padding: 0 20px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  }
+  nav .container {
+    max-width: 1100px;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 60px;
+  }
+  nav .logo {
+    font-weight: 700;
+    font-size: 1.5rem;
+    cursor: pointer;
+  }
+  nav ul {
+    list-style: none;
+    display: flex;
+    gap: 25px;
+  }
+  nav ul li {
+    cursor: pointer;
+  }
+  nav ul li a {
+    text-decoration: none;
+    color: white;
+    font-weight: 500;
+    transition: color 0.3s ease;
+  }
+  nav ul li a:hover {
+    color: #3f72af;
+  }
+
+  /* Mobile Menu */
+  .menu-toggle {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+    z-index: 1100;
+  }
+  .menu-toggle span {
+    background: white;
+    height: 3px;
+    width: 25px;
+    margin-bottom: 4px;
+    border-radius: 2px;
+    transition: all 0.3s ease;
+  }
+  /* Animation for menu toggle */
+  .menu-toggle.open span:nth-child(1) {
+    transform: rotate(45deg) translate(5px, 5px);
+  }
+  .menu-toggle.open span:nth-child(2) {
+    opacity: 0;
+  }
+  .menu-toggle.open span:nth-child(3) {
+    transform: rotate(-45deg) translate(5px, -5px);
+  }
+
+  @media (max-width: 768px) {
+    nav ul {
+      position: fixed;
+      top: 60px; left: 0; right: 0;
+      background: #112d4e;
+      flex-direction: column;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease;
+    }
+    nav ul.open {
+      max-height: 300px;
+    }
+    .menu-toggle {
+      display: flex;
+    }
+  }
+
+  /* Language switch */
+  .lang-switch {
+    margin-left: 20px;
+  }
+  .lang-switch button {
+    background: transparent;
+    border: 1.5px solid white;
+    color: white;
+    padding: 4px 8px;
+    margin-left: 6px;
+    font-weight: 600;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+  }
+  .lang-switch button:hover {
+    background: #3f72af;
+  }
+
+  /* Hero Section */
+  header.hero {
+    background: url('https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1470&q=80') no-repeat center center/cover;
+    height: 80vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    text-align: center;
+    padding: 0 20px;
+  }
+  header.hero .content {
+    max-width: 700px;
+    background: rgba(17, 45, 78, 0.7);
+    padding: 40px;
+    border-radius: 15px;
+  }
+  header.hero h1 {
+    font-size: 3rem;
+    margin-bottom: 20px;
+    font-weight: 700;
+  }
+  header.hero p {
+    font-size: 1.25rem;
+    margin-bottom: 30px;
+  }
+  header.hero button.cta {
+    background: #3f72af;
+    border: none;
+    padding: 14px 28px;
+    border-radius: 50px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: white;
+    cursor: pointer;
+    transition: background 0.3s ease;
+  }
+  header.hero button.cta:hover {
+    background: #112d4e;
+  }
+
+  /* Sections */
+  main {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 0 20px;
+  }
+  section {
+    margin-bottom: 60px;
+  }
+  section h2 {
+    font-size: 2rem;
+    margin-bottom: 25px;
+    color: #112d4e;
+    border-bottom: 3px solid #3f72af;
+    display: inline-block;
+    padding-bottom: 6px;
+  }
+
+  /* Services Grid */
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+    gap: 25px;
+  }
+  .service-card {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.1);
+    text-align: center;
+    transition: transform 0.3s ease;
+    cursor: default;
+  }
+  .service-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+  }
+  .service-card svg {
+    width: 50px;
+    height: 50px;
+    margin-bottom: 15px;
+    fill: #3f72af;
+  }
+  .service-card h3 {
+    font-size: 1.3rem;
+    margin-bottom: 10px;
+    color: #112d4e;
+  }
+  .service-card p {
+    color: #555;
+    font-size: 1rem;
+  }
+
+  /* Portfolio Grid */
+  .portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(280px,1fr));
+    gap: 20px;
+  }
+  .portfolio-item {
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+    cursor: pointer;
+    transition: transform 0.3s ease;
+  }
+  .portfolio-item:hover {
+    transform: scale(1.05);
+  }
+  .portfolio-item img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    display: block;
+  }
+  .portfolio-item .desc {
+    padding: 15px;
+    background: white;
+    font-weight: 600;
+    color: #112d4e;
+  }
+
+  /* Testimonials */
+  .testimonials {
+    background: #3f72af;
+    color: white;
+    padding: 40px 20px;
+    border-radius: 15px;
+    max-width: 800px;
+    margin: auto;
+  }
+  .testimonial {
+    margin-bottom: 30px;
+  }
+  .testimonial:last-child {
+    margin-bottom: 0;
+  }
+  .testimonial p {
+    font-style: italic;
+    font-size: 1.1rem;
+    margin-bottom: 12px;
+  }
+  .testimonial .author {
+    font-weight: 700;
+    text-align: right;
+  }
+
+  /* Contact Form */
+  form {
+    max-width: 600px;
+    margin: auto;
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 5px 18px rgba(0,0,0,0.1);
+  }
+  form label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #112d4e;
+  }
+  form input, form textarea {
+    width: 100%;
+    padding: 12px 15px;
+    margin-bottom: 20px;
+    border: 1.5px solid #ccc;
+    border-radius: 10px;
+    font-size: 1rem;
+    transition: border-color 0.3s ease;
+  }
+  form input:focus, form textarea:focus {
+    outline: none;
+    border-color: #3f72af;
+  }
+  form button {
+    background: #3f72af;
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    border-radius: 50px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.3s ease;
+  }
+  form button:hover {
+    background: #112d4e;
+  }
+
+  /* Footer */
+  footer {
+    background: #112d4e;
+    color: white;
+    padding: 20px 10px;
+    text-align: center;
+  }
+
+  /* RTL adjustments */
+  [dir="rtl"] nav ul {
+    flex-direction: row-reverse;
+  }
+  [dir="rtl"] .lang-switch {
+    margin-left: 0;
+    margin-right: 20px;
+  }
+  [dir="rtl"] form label {
+    text-align: right;
+  }
+  [dir="rtl"] .testimonial .author {
+    text-align: left;
+  }
+
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="container">
+    <div class="logo" data-key="logoText"> WEB INNOVATOR</div>
+    <ul id="nav-links">
+      <li><a href="#hero" data-key="navHome">Home</a></li>
+      <li><a href="#about" data-key="navAbout">About</a></li>
+      <li><a href="#services" data-key="navServices">Services</a></li>
+      <li><a href="#portfolio" data-key="navPortfolio">Portfolio</a></li>
+      <li><a href="#testimonials" data-key="navTestimonials">Testimonials</a></li>
+      <li><a href="#contact" data-key="navContact">Contact</a></li>
+    </ul>
+    <div class="lang-switch">
+      <button onclick="setLanguage('en')">EN</button>
+      <button onclick="setLanguage('fr')">FR</button>
+      <button onclick="setLanguage('ar')">AR</button>
+    </div>
+    <div class="menu-toggle" id="menu-toggle" onclick="toggleMenu()">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="hero">
+  <div class="content">
+    <h1 data-key="heroTitle">Welcome to MyCompany WEB INNOVATOR </h1>
+    <p data-key="heroSubtitle">We deliver elegant and modern solutions for your business.</p>
+    <button class="cta" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})" data-key="heroBtn">Get Started</button>
+  </div>
+</header>
+
+<main>
+
+<section id="about">
+  <h2 data-key="aboutTitle">About Us</h2>
+  <p data-key="aboutText">MyCompany WEB INNOVATOR is a professional service provider dedicated to delivering top-notch business solutions with elegance and style.</p>
+</section>
+
+<section id="services">
+  <h2 data-key="servicesTitle">Our Services</h2>
+  <div class="services-grid">
+    <div class="service-card">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 3h18v18H3V3zm2 2v14h14V5H5zm4 4h6v2H9V9zm0 4h6v2H9v-2z"/></svg>
+      <h3 data-key="service1">Web Design</h3>
+      <p data-key="service1Desc">Creative and responsive website designs tailored to your brand.</p>
+    </div>
+  </div>
+</section>
+
+<section id="portfolio">
+  <h2 data-key="portfolioTitle">Portfolio</h2>
+  <div class="portfolio-grid">
+
+    <!-- ✅ Project 1 with link -->
+    <a href="https://ahmed12962.github.io/ecoweb/payment.page.html" style="text-decoration: none;">
+      <div class="portfolio-item" tabindex="0" aria-label="Project 1">
+        <img src="https://images.unsplash.com/photo-1501594907352-04cda38ebc29?auto=format&fit=crop&w=800&q=80" alt="Project 1" />
+        <div class="desc" data-key="proj1Desc">E-commerce Website</div>
+      </div>
+        <a href="https://ahmed12962.github.io/design-resto-rais/desgin/home.html" style="text-decoration: none;">
+      <div class="portfolio-item" tabindex="0" aria-label="Project 1">
+        <img src="data:image/jpeg;base64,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" alt="Project 1" />
+        <div class="desc" data-key="proj1Desc">resto Website</div>
+      </div>
+    </a>
+    </a>
+ <a href="https://ahmed12962.github.io/eco-girl-site-rais/cosmetic%20website/index.html" style="text-decoration: none;">
+      <div class="portfolio-item" tabindex="0" aria-label="Project 1">
+        <img src="https://static.vecteezy.com/system/resources/previews/006/547/168/non_2x/creative-modern-abstract-ecommerce-logo-design-colorful-gradient-online-shopping-bag-logo-design-template-free-vector.jpg" alt="Project 1" />
+        <div class="desc" data-key="proj1Desc">E-commerce Website 1</div>
+      </div>
+    </a>
+    <!-- Project 2 without link -->
+     <a href="https://ahmed12962.github.io/xarika/societe.html" style="text-decoration: none;">
+    <div class="portfolio-item" tabindex="0" aria-label="Project 2">
+      <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=800&q=80" alt="Project 2" />
+      <div class="desc" data-key="proj2Desc">Corporate Website</div>
+    </div>
+</a>
+  </div>
+</section>
+
+<section id="testimonials">
+  <h2 data-key="testimonialsTitle">Testimonials</h2>
+  <div class="testimonials">
+    <div class="testimonial">
+      <p data-key="testi1">"MyCompany transformed our online presence and boosted sales dramatically!"</p>
+      <div class="author" data-key="testi1Author">– Sarah J.</div>
+    </div>
+    <div class="testimonial">
+      <p data-key="testi2">"Professional team and outstanding service. Highly recommend."</p>
+      <div class="author" data-key="testi2Author">– Ahmed R.</div>
+    </div>
+    <div class="testimonial">
+      <p data-key="testi3">"They understood our needs and delivered beyond expectations."</p>
+      <div class="author" data-key="testi3Author">– Lina M.</div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <h2 data-key="contactTitle">Contact Us</h2>
+  <form id="contactForm" onsubmit="return validateForm()" method="post" action="mailto:contact@example.com" enctype="text/plain">
+    <label for="name" data-key="nameLabel">Name</label>
+    <input type="text" id="name" name="Name" placeholder="" required />
+
+    <label for="email" data-key="emailLabel">Email</label>
+    <input type="email" id="email" name="Email" placeholder="" required />
+
+    <label for="message" data-key="messageLabel">Message</label>
+    <textarea id="message" name="Message" rows="5" placeholder="" required></textarea>
+
+    <button type="submit" data-key="sendBtn">Send Message</button>
+  </form>
+</section>
+
+</main>
+
+<footer>
+  <p data-key="footerText">© 2025 WEBINNOVATOR.AR All rights reserved.</p>
+</footer>
+
+<script>
+  const translations = {
+    en: {
+      logoText: "WEB INNOVATOR",
+      navHome: "Home",
+      navAbout: "About",
+      navServices: "Services",
+      navPortfolio: "Portfolio",
+      navTestimonials: "Testimonials",
+      navContact: "Contact",
+
+      heroTitle: "Welcome to  WEB INNOVATOR",
+      heroSubtitle: "We deliver elegant and modern solutions for your business.",
+      heroBtn: "Get Started",
+
+      aboutTitle: "About Us",
+      aboutText: "MyCompany WEB INNOVATOR is a professional service provider dedicated to delivering top-notch business solutions with elegance and style.",
+
+      servicesTitle: "Our Services",
+      service1: "Web Design",
+      service1Desc: "Creative and responsive website designs tailored to your brand.",
+
+      portfolioTitle: "Portfolio",
+      proj1Desc: "E-commerce Website",
+      proj2Desc: "Corporate Website",
+
+      testimonialsTitle: "Testimonials",
+      testi1: "\"MyCompany transformed our online presence and boosted sales dramatically!\"",
+      testi1Author: "– Sarah J.",
+      testi2: "\"Professional team and outstanding service. Highly recommend.\"",
+      testi2Author: "– Ahmed R.",
+      testi3: "\"They understood our needs and delivered beyond expectations.\"",
+      testi3Author: "– Lina M.",
+
+      contactTitle: "Contact Us",
+      nameLabel: "Name",
+      emailLabel: "Email",
+      messageLabel: "Message",
+      sendBtn: "Send Message",
+
+      footerText: "© 2025 WEB INNOVATOR. All rights reserved."
+    },
+    fr: {
+      logoText: "WEB INNOVATOR",
+      navHome: "Accueil",
+      navAbout: "À propos",
+      navServices: "Services",
+      navPortfolio: "Portfolio",
+      navTestimonials: "Témoignages",
+      navContact: "Contact",
+
+      heroTitle: "Bienvenue chez WEB INNOVATOR",
+      heroSubtitle: "Nous offrons des solutions modernes et élégantes pour votre entreprise.",
+      heroBtn: "Commencer",
+
+      aboutTitle: "À propos de nous",
+      aboutText: "MonEntreprise WEB INNOVATOR est un fournisseur de services professionnels dédié à fournir des solutions d'affaires de haute qualité avec élégance et style.",
+
+      servicesTitle: "Nos Services",
+      service1: "Conception Web",
+      service1Desc: "Des designs de sites web créatifs et responsives adaptés à votre marque.",
+
+      portfolioTitle: "Portfolio",
+      proj1Desc: "Site e-commerce",
+      proj2Desc: "Site d'entreprise",
+
+      testimonialsTitle: "Témoignages",
+      testi1: "\"MonEntreprise a transformé notre présence en ligne et a considérablement augmenté nos ventes!\"",
+      testi1Author: "– Sarah J.",
+      testi2: "\"Équipe professionnelle et service exceptionnel. Hautement recommandé.\"",
+      testi2Author: "– Ahmed R.",
+      testi3: "\"Ils ont compris nos besoins et ont livré au-delà des attentes.\"",
+      testi3Author: "– Lina M.",
+
+      contactTitle: "Contactez-nous",
+      nameLabel: "Nom",
+      emailLabel: "Email",
+      messageLabel: "Message",
+      sendBtn: "Envoyer le message",
+
+      footerText: "© 2025 .WEB INNOVATOR Tous droits réservés."
+    },
+    ar: {
+      logoText: "WEB INNOVATOR",
+      navHome: "الرئيسية",
+      navAbout: "من نحن",
+      navServices: "الخدمات",
+      navPortfolio: "معرض الأعمال",
+      navTestimonials: "آراء العملاء",
+      navContact: "اتصل بنا",
+
+      heroTitle:" مرحباً بكم",
+      heroSubtitle: "نقدم حلولاً أنيقة وحديثة لأعمالك.",
+      heroBtn: "ابدأ الآن",
+
+      aboutTitle: "من نحن",
+      aboutText: "شركتي مزود خدمات محترف ملتزم بتقديم حلول أعمال عالية الجودة بأناقة وتميز.",
+
+      servicesTitle: "خدماتنا",
+      service1: "تصميم مواقع",
+      service1Desc: "تصاميم مواقع إبداعية ومتجاوبة تناسب علامتك التجارية.",
+
+      portfolioTitle: "معرض الأعمال",
+      proj1Desc: "موقع تجارة إلكترونية",
+      proj2Desc: "موقع شركة",
+
+      testimonialsTitle: "آراء العملاء",
+      testi1: "\"حولت شركتي حضورنا على الإنترنت وزادت المبيعات بشكل كبير!\"",
+      testi1Author: "– سارة ج.",
+      testi2: "\"فريق محترف وخدمة ممتازة. أنصح بشدة.\"",
+      testi2Author: "– أحمد ر.",
+      testi3: "\"فهموا احتياجاتنا وقدموا أفضل مما توقعنا.\"",
+      testi3Author: "– لينا م.",
+
+      contactTitle: "اتصل بنا",
+      nameLabel: "الاسم",
+      emailLabel: "البريد الإلكتروني",
+      messageLabel: "الرسالة",
+      sendBtn: "إرسال",
+
+      footerText: "© 2025 WEB ENNIVATOR. جميع الحقوق محفوظة."
+    }
+  };
+
+  function setLanguage(lang) {
+    document.documentElement.lang = lang;
+    if (lang === 'ar') {
+      document.documentElement.dir = 'rtl';
+    } else {
+      document.documentElement.dir = 'ltr';
+    }
+    document.querySelectorAll('[data-key]').forEach(el => {
+      const key = el.getAttribute('data-key');
+      if (translations[lang][key]) {
+        el.textContent = translations[lang][key];
+      }
+    });
+  }
+  setLanguage('en');
+
+  function toggleMenu() {
+    const navLinks = document.getElementById('nav-links');
+    const toggleBtn = document.getElementById('menu-toggle');
+    navLinks.classList.toggle('open');
+    toggleBtn.classList.toggle('open');
+  }
+
+  function validateForm() {
+    const name = document.getElementById('name').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const message = document.getElementById('message').value.trim();
+    if (!name || !email || !message) {
+      alert("Please fill in all fields.");
+      return false;
+    }
+    // Basic email validation
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(email)) {
+      alert("Please enter a valid email.");
+      return false;
+    }
+    return true;
+  }
+</script>
+</body>
+</html>
